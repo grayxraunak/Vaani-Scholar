@@ -34,3 +34,4 @@ use the editor.
 - Any non-AI fallback must be visibly labelled "Demo mode · not AI"; why: honesty requirement for the competition.
 - Never store raw audio; only submitted transcripts in localStorage; why: privacy promise to guest users.
 - Scoring never considers accent or pronunciation; why: inclusive-education principle.
+- Docker/self-host builds set NITRO_PRESET=node-server (honoured only outside the Lovable sandbox) and must start with no secrets; why: competition requires one-command keyless startup.

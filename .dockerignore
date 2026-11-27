@@ -1,0 +1,13 @@
+.git
+node_modules
+.output
+dist
+.wrangler
+.nitro
+.tanstack
+.lovable
+.env
+.env.*
+.dev.vars
+*.local
+*.log

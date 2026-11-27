@@ -3,7 +3,20 @@
 Voice-first AI viva tutor for Indian engineering students (Inclusive Education track).
 Guest onboarding → choose English / Hindi / Hinglish and Python / Data Structures / AI-ML → five adaptive oral questions → session summary.
 
-## Setup
+## Quickstart (one command, no keys)
+```
+docker compose up --build
+```
+Open http://localhost:3000. No secret or env file is needed.
+
+- **AI is optional.** With no `LOVABLE_API_KEY`, pressing *Start mock viva* shows a notice and runs **Demo mode · not AI**: 18 curated questions scored by a transparent keyword rubric. To enable the AI examiner, run `LOVABLE_API_KEY=... docker compose up --build`.
+- **Demo questions are English only.** Hindi and Hinglish need AI mode.
+- **Voice runs in the browser, not the container.** Speech recognition and read-aloud use the browser's Web Speech API. Chrome and Edge send audio to their vendor's online recogniser, so internet is required for voice input. Firefox has no voice input, so you type instead. Typing always works.
+- Mic access needs `localhost` or HTTPS. Opening the app over plain-HTTP LAN IP from a phone blocks the mic, so type or use an HTTPS tunnel.
+
+Without Docker: `bun install && NITRO_PRESET=node-server bun run build && node .output/server/index.mjs` (port 3000).
+
+## Development setup
 ```
 bun install
 bun run dev        # http://localhost:8080

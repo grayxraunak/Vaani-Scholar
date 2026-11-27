@@ -1,0 +1,9 @@
+services:
+  vaani-scholar:
+    build: .
+    ports:
+      - "3000:3000"
+    # Optional: set LOVABLE_API_KEY in your shell to enable the AI examiner.
+    # Leave it unset and the app runs in labelled Demo mode.
+    environment:
+      LOVABLE_API_KEY: ${LOVABLE_API_KEY:-}
