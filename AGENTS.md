@@ -28,3 +28,9 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+- AI calls only in `src/lib/viva.server.ts` via `@lovable.dev/ai-gateway`, structured JSON schema output; why: keys stay server-side and responses stay parseable.
+- Any non-AI fallback must be visibly labelled "Demo mode · not AI"; why: honesty requirement for the competition.
+- Never store raw audio; only submitted transcripts in localStorage; why: privacy promise to guest users.
+- Scoring never considers accent or pronunciation; why: inclusive-education principle.
