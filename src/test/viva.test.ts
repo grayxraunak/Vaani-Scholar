@@ -16,6 +16,12 @@ describe("demo rubric", () => {
     expect(nextLevel(2, 2)).toBe(1);
     expect(nextLevel(3, 9)).toBe(3);
   });
+  it("keeps scores of 4 through 6 at the current level", () => {
+    expect(nextLevel(2, 3)).toBe(1);
+    expect(nextLevel(2, 4)).toBe(2);
+    expect(nextLevel(2, 6)).toBe(2);
+    expect(nextLevel(2, 7)).toBe(3);
+  });
   it("never repeats a question", () => {
     const next = pickDemoQuestion("dsa", 1, [q.text]);
     expect(next?.text).not.toBe(q.text);
